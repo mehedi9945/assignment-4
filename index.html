@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+
+    <!-- tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            font-family: "Geist", sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-blue-50/30 p-4 md:p-10">
+
+    <div class="max-w-5xl mx-auto">
+        <h1 class="text-2xl font-bold text-slate-800 mb-8">Job Application Tracker</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <p class="text-gray-500 font-medium">Total</p>
+                <h2 id="total-count" class="text-3xl font-bold text-slate-800">8</h2>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <p class="text-green-600 font-medium">Interview</p>
+                <h2 id="interview-count" class="text-3xl font-bold text-green-600">0</h2>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <p class="text-red-500 font-medium">Rejected</p>
+                <h2 id="rejected-count" class="text-3xl font-bold text-red-500">0</h2>
+            </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+            <div>
+                <h2 class="text-xl font-bold text-slate-800 mb-4">Available Jobs</h2>
+                <div class="flex gap-2">
+                    <button onclick="filterJobs('all')" id="tab-all" class="tab-btn active px-5 py-1.5 rounded-md text-sm font-medium">All</button>
+                    <button onclick="filterJobs('interview')" id="tab-interview" class="tab-btn px-5 py-1.5 rounded-md text-sm font-medium">Interview</button>
+                    <button onclick="filterJobs('rejected')" id="tab-rejected" class="tab-btn px-5 py-1.5 rounded-md text-sm font-medium">Rejected</button>
+                </div>
+            </div>
+            <p class="text-gray-500 font-medium"><span id="section-count">8</span> Jobs</p>
+        </div>
+
+        <div id="jobs-container" class="grid grid-cols-1 gap-4">
+            </div>
+
+        <div id="empty-state" class="hidden flex flex-col items-center justify-center py-20 text-center">
+            <i class="fa-solid fa-folder-open text-6xl text-gray-300 mb-4"></i>
+            <h3 class="text-xl font-bold text-gray-800">No Jobs Available</h3>
+            <p class="text-gray-500">You haven't moved any jobs to this category yet.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
